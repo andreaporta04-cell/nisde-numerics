@@ -44,6 +44,15 @@ sXX_exY_nome/      un esercizio per cartella: README.md + solution.py + figures/
 
 | Cartella | Argomento | Lezione | Risultato |
 |---|---|---|---|
+| [s02_ex5_brownian_bridge](s02_ex5_brownian_bridge) | Brownian bridge da $x$ a $y$ | 2 | media e varianza ✓ |
+| [s02_ex6_brownian_refinement](s02_ex6_brownian_refinement) | raffinare un cammino browniano | 2 | varianze $\alpha h$, $(1-\alpha)h$ |
+| [s03_ex2_lambda_integral_ito_stratonovich](s03_ex2_lambda_integral_ito_stratonovich) | somme con punto intermedio $\lambda$: Itô e Stratonovich | 3 | $L^2$ rate 0.5, $E=\lambda t$ |
+| [s04_ex6_gbm_em_paths](s04_ex6_gbm_em_paths) | GBM esatto contro cammini EM | 5, 7 | grafico |
+| [s05_ex1_bm_mean_variations](s05_ex1_bm_mean_variations) | media di BM, $V^2\to t$, $V^1\to\infty$ | 2 | ✓ |
+| [s05_ex2_em_max_error_cdf](s05_ex2_em_max_error_cdf) | legge limite di $\max\|X-Y\|/\sqrt{\Delta t}$ | 7–8 | CDF stabile |
+| [s05_ex3_em_strong_lp](s05_ex3_em_strong_lp) | errori forti $L^p$: GBM e OU additivo | 7–8 | ~0.5 / 1.01 |
+| [s06_ex2_exit_time_mc](s06_ex2_exit_time_mc) | tempi di uscita (Feynman–Kac) via MC | 6 | bias $\sqrt{\Delta t}$ |
+| [s06_ex3_reversed_ou](s06_ex3_reversed_ou) | OU invertito nel tempo (score) | 6 | ✓ |
 | [s07_ex1_em_milstein_strong](s07_ex1_em_milstein_strong) | EM contro Milstein, ordine forte (GBM) | 8–9 | 0.52 / 0.98 |
 | [s07_ex2_milstein_derivative_free](s07_ex2_milstein_derivative_free) | Milstein e derivative-free ($\hat Z$, $\tilde Z$) | 9 | ~0.95 tutti |
 | [s07_ex3_milstein_commutative_noise](s07_ex3_milstein_commutative_noise) | Milstein con 2 BM, rumore commutativo | 9 | 1.03 |
@@ -66,4 +75,4 @@ sXX_exY_nome/      un esercizio per cartella: README.md + solution.py + figures/
 | [s12_ex3_mckean_vlasov_ou_particles](s12_ex3_mckean_vlasov_ou_particles) | McKean–Vlasov OU: errore in tempo, di particelle, totale | 14 | 1.03 / $M^{-1/2}$ |
 | [s12_ex4_kuramoto_random_batch](s12_ex4_kuramoto_random_batch) | Kuramoto: EM contro Random Batch | 14 | 0.99 / 0.50 |
 
-Gli esercizi solo teorici (per esempio Series 9 Ex. 2, Series 12 Ex. 1–2) non sono qui: sono nelle soluzioni PDF del corso.
+Gli esercizi solo teorici (tutta la Series 1, per esempio Series 9 Ex. 2, Series 12 Ex. 1–2) non sono qui: sono nelle soluzioni PDF del corso. Series 3 Ex. 2 e Series 6 Ex. 2–3 sono teorici, ma qui c'è una verifica numerica dei risultati. Series 4 Ex. 7 coincide con Series 10 Ex. 4.
