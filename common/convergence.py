@@ -83,9 +83,9 @@ def convergence_plot(dts, curves, ref_orders=(), filename=None, title=None,
     return rates
 
 
-def print_table(dts, curves):
+def print_table(dts, curves, xname="dt"):
     """Print dt | error(s) table (handy to paste into the PDF of the test)."""
     labs = list(curves)
-    print("  " + f"{'dt':>10s}" + "".join(f"{l:>16s}" for l in labs))
+    print("  " + f"{xname:>10s}" + "".join(f"{l:>16s}" for l in labs))
     for i, dt in enumerate(dts):
         print("  " + f"{dt:10.3e}" + "".join(f"{curves[l][i]:16.4e}" for l in labs))

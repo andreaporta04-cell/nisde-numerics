@@ -19,4 +19,4 @@ $\mathbb E X_{n+1}=\mathbb E X_n+(\lambda\mathbb E X_n+c)\big(h+\lambda\tfrac{h^
 ## Risultati
 ![](figures/milstein_talay_weak2.png)
 
-Pendenze su $h=2^{-1}..2^{-5}$: Milstein–Talay 1.78, derivative-free 1.75, media esatta 1.75. **Non è un errore:** con $\lambda h$ fino a 1 siamo nel regime pre-asintotico (il resto di $e^{\lambda h}$ pesa). Sugli ultimi 3 punti la pendenza è ≈ 1.95, cioè ordine 2.
+Pendenze su $h=2^{-1}..2^{-5}$: Milstein–Talay 1.78, derivative-free 1.75, media esatta 1.75. **Non è un errore:** con $\lambda h$ fino a 1 siamo nel regime pre-asintotico (il resto di $e^{\lambda h}$ pesa). Sugli ultimi 3 punti la pendenza sale a ≈ 1.9 (rapporti successivi 1.86 → 1.93) e tende a 2.
