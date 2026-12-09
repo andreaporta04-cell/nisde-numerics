@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{NISDE -- Test 2 (December 9, 2026)\\ Exercise 1, point 1: non-commutative noise}
+\author{Andrea Porta}
+\date{}
+\begin{document}
+\maketitle
+
+Write (1.1) as an SDE in $\mathbb R^2$ driven by the 2-dimensional Brownian motion $W=(W^1,W^2)$:
+\[
+dX_t = b(X_t)\,dt + \sigma^1(X_t)\,dW^1_t + \sigma^2(X_t)\,dW^2_t,\qquad
+b\equiv 0,\quad
+\sigma^1(x)=\begin{pmatrix}1\\0\end{pmatrix},\quad
+\sigma^2(x)=\begin{pmatrix}0\\x_1\end{pmatrix},
+\]
+i.e.\ $\sigma(x)=\begin{pmatrix}1&0\\0&x_1\end{pmatrix}$ (column $k$ multiplies $dW^k$).
+
+The noise is \emph{commutative} if $L^{k_1}\sigma^{k_2}=L^{k_2}\sigma^{k_1}$ for all $k_1,k_2$, where
+$L^k=\sigma^k\cdot\nabla=\sum_{i=1}^2\sigma^{k}_i\,\partial_{x_i}$. Here
+\[
+L^1\sigma^2(x)=\Big(1\,\partial_{x_1}+0\,\partial_{x_2}\Big)\begin{pmatrix}0\\x_1\end{pmatrix}=\begin{pmatrix}0\\1\end{pmatrix},
+\qquad
+L^2\sigma^1(x)=\Big(0\,\partial_{x_1}+x_1\,\partial_{x_2}\Big)\begin{pmatrix}1\\0\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}.
+\]
+Hence $L^1\sigma^2\neq L^2\sigma^1$ (for every $x$): \textbf{the noise is non-commutative}.
+
+\paragraph{Consequence.} The Milstein scheme for (1.1) reads
+\[
+Y_{n+1}=Y_n+\sigma^1\Delta W^1_n+\sigma^2(Y_n)\Delta W^2_n+\sum_{k_1,k_2=1}^2 L^{k_1}\sigma^{k_2}(Y_n)\,I^{k_1,k_2}_n
+=Y_n+\begin{pmatrix}\Delta W^1_n\\ Y^1_n\Delta W^2_n+I^{1,2}_n\end{pmatrix},
+\]
+since the only non-zero term is $L^1\sigma^2=(0,1)^\top$. With commutative noise the mixed terms would combine as
+$L^1\sigma^2\,(I^{1,2}_n+I^{2,1}_n)=L^1\sigma^2\,\Delta W^1_n\Delta W^2_n$ (because $[W^1,W^2]\equiv0$), and only Brownian
+increments would be needed. Here instead $I^{1,2}_n$ appears alone and
+\[
+I^{1,2}_n=\tfrac12\Delta W^1_n\Delta W^2_n+\tfrac12 A_n,\qquad A_n=I^{1,2}_n-I^{2,1}_n \ \ \text{(L\'evy area)},
+\]
+so the L\'evy area cannot be avoided: scheme (1.2) is exactly the full Milstein scheme with $A_n$ dropped.
+\end{document}

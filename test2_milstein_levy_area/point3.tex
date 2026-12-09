@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem*{lemma}{Lemma}
+\title{NISDE -- Test 2 (December 9, 2026)\\ Exercise 1, point 3: exact mean-square errors}
+\author{Andrea Porta}
+\date{}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\maketitle
+
+Notation: $h=\Delta t=T/N$, $t_n=nh$, $\Delta W^k_n=W^k_{t_{n+1}}-W^k_{t_n}$ and, for $s\in[t_n,t_{n+1}]$,
+$B^k_s=W^k_s-W^k_{t_n}$. The iterated integrals are
+\[
+I^{1,2}_n=\int_{t_n}^{t_{n+1}}B^1_s\,dW^2_s,\qquad I^{2,1}_n=\int_{t_n}^{t_{n+1}}B^2_s\,dW^1_s .
+\]
+
+\section*{Step 1: the exact solution in terms of increments and iterated integrals}
+$X^1_t=W^1_t$, so $X^1_{t_n}=\sum_{j<n}\Delta W^1_j$. For the second component, on each step
+\[
+X^2_{t_{n+1}}-X^2_{t_n}=\int_{t_n}^{t_{n+1}}X^1_s\,dW^2_s=\int_{t_n}^{t_{n+1}}\big(X^1_{t_n}+B^1_s\big)dW^2_s
+=X^1_{t_n}\Delta W^2_n+I^{1,2}_n .
+\]
+Hence
+\[
+X^1_T=\sum_{n=0}^{N-1}\Delta W^1_n,\qquad X^2_T=\sum_{n=0}^{N-1}\Big(X^1_{t_n}\Delta W^2_n+I^{1,2}_n\Big).
+\]
+
+\section*{Step 2: the errors of the two schemes}
+Both EM and (1.2) have $Y^1_{n+1}=Y^1_n+\Delta W^1_n$, so $Y^1_n=X^1_{t_n}$ \emph{exactly} for all $n$. Then
+\begin{align*}
+\text{EM: } & Y^2_{n+1}=Y^2_n+Y^1_n\Delta W^2_n
+&&\Rightarrow\ X_T-Y_N=\Big(0,\ \sum_{n=0}^{N-1} I^{1,2}_n\Big),\\
+\text{(1.2): } & Y^2_{n+1}=Y^2_n+Y^1_n\Delta W^2_n+\tfrac12\Delta W^1_n\Delta W^2_n
+&&\Rightarrow\ X_T-Y_N=\Big(0,\ \sum_{n=0}^{N-1}\big(I^{1,2}_n-\tfrac12\Delta W^1_n\Delta W^2_n\big)\Big).
+\end{align*}
+By It\^o's product rule, $d(B^1_sB^2_s)=B^1_s\,dW^2_s+B^2_s\,dW^1_s+d[W^1,W^2]_s$ and $[W^1,W^2]\equiv0$
+($W^1,W^2$ independent), so
+\[
+\Delta W^1_n\Delta W^2_n=I^{1,2}_n+I^{2,1}_n
+\qquad\Longrightarrow\qquad
+I^{1,2}_n-\tfrac12\Delta W^1_n\Delta W^2_n=\tfrac12\big(I^{1,2}_n-I^{2,1}_n\big)=\tfrac12A_n.
+\]
+
+\section*{Step 3: second moments of the iterated integrals}
+\begin{lemma}
+$\E|I^{1,2}_n|^2=\E|I^{2,1}_n|^2=\dfrac{h^2}{2}$, \qquad $\E\big[I^{1,2}_nI^{2,1}_n\big]=0$.
+\end{lemma}
+\begin{proof}
+By the It\^o isometry and $\E|B^1_s|^2=s-t_n$:
+\[
+\E|I^{1,2}_n|^2=\int_{t_n}^{t_{n+1}}\E|B^1_s|^2\,ds=\int_{t_n}^{t_{n+1}}(s-t_n)\,ds=\frac{h^2}{2},
+\]
+and the same for $I^{2,1}_n$ by symmetry. For the cross term let $J^{1}_t=\int_{t_n}^tB^1\,dW^2$, $J^2_t=\int_{t_n}^tB^2\,dW^1$. By It\^o's product rule
+\[
+d(J^1_tJ^2_t)=J^1_t\,dJ^2_t+J^2_t\,dJ^1_t+B^1_tB^2_t\,d[W^2,W^1]_t
+=J^1_tB^2_t\,dW^1_t+J^2_tB^1_t\,dW^2_t ,
+\]
+since $[W^1,W^2]\equiv0$. Both integrands are in $M^2$ (products of Gaussian-type processes with all moments), so the right-hand side is a martingale increment with zero mean and $\E[I^{1,2}_nI^{2,1}_n]=\E[J^1_{t_{n+1}}J^2_{t_{n+1}}]=J^1_{t_n}J^2_{t_n}=0$.
+\end{proof}
+(Consistency check: $\E[I^{1,2}_n\,\Delta W^1_n\Delta W^2_n]=\E|I^{1,2}_n|^2+\E[I^{1,2}_nI^{2,1}_n]=h^2/2$.)
+
+\noindent Consequently
+\[
+\E|A_n|^2=\E|I^{1,2}_n|^2+\E|I^{2,1}_n|^2-2\E[I^{1,2}_nI^{2,1}_n]=h^2 .
+\]
+
+\section*{Step 4: summing over the time steps}
+The pairs $(I^{1,2}_n,I^{2,1}_n)$ depend only on the Brownian increments on $[t_n,t_{n+1}]$, hence they are independent for
+different $n$, and $\E[I^{1,2}_n]=\E[I^{2,1}_n]=0$ (It\^o integrals). So all cross terms $n\neq m$ vanish:
+\[
+\E\Big|\sum_n Z_n\Big|^2=\sum_n\E|Z_n|^2\qquad\text{for } Z_n\in\{I^{1,2}_n,\ \tfrac12A_n\}.
+\]
+Therefore, with $Nh=T$:
+\[
+\boxed{\ \E|X_T-Y^{EM}_N|^2=N\,\frac{h^2}{2}=\frac{T}{2}\,h,\qquad
+\big(\E|X_T-Y^{EM}_N|^2\big)^{1/2}=\sqrt{\tfrac{T}{2}}\;h^{1/2}\ }
+\]
+\[
+\boxed{\ \E|X_T-Y^{(1.2)}_N|^2=N\,\frac14\,h^2=\frac{T}{4}\,h,\qquad
+\big(\E|X_T-Y^{(1.2)}_N|^2\big)^{1/2}=\frac{\sqrt T}{2}\;h^{1/2}\ }
+\]
+
+\section*{Conclusion}
+These are \emph{equalities}, not only upper bounds: the strong error of (1.2) is exactly
+$\frac{\sqrt T}{2}h^{1/2}$, so its strong order is \textbf{exactly $1/2$} (and not $1$, as for the Milstein scheme with
+commutative noise). The reason is that the neglected term $\tfrac12 A_n$ has $L^2$-norm $\tfrac12 h$ (same order as the
+Milstein correction itself) and zero mean: summing $N=T/h$ independent such terms gives $\sqrt N\,h\sim h^{1/2}$.
+Scheme (1.2) only improves the constant with respect to Euler--Maruyama, by the factor
+$\frac{\sqrt T/2}{\sqrt{T/2}}=\frac{1}{\sqrt2}$ (it captures the symmetric part $\tfrac12(I^{1,2}+I^{2,1})$ of $I^{1,2}$,
+but not the L\'evy area).
+
+\end{document}

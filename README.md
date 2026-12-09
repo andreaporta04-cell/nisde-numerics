@@ -74,5 +74,6 @@ sXX_exY_nome/      un esercizio per cartella: README.md + solution.py + figures/
 | [s11_ex3_milstein_talay_weak2](s11_ex3_milstein_talay_weak2) | Milstein–Talay e derivative-free, ordine debole 2 | 13 | ~1.8→2 |
 | [s12_ex3_mckean_vlasov_ou_particles](s12_ex3_mckean_vlasov_ou_particles) | McKean–Vlasov OU: errore in tempo, di particelle, totale | 14 | 1.03 / $M^{-1/2}$ |
 | [s12_ex4_kuramoto_random_batch](s12_ex4_kuramoto_random_batch) | Kuramoto: EM contro Random Batch | 14 | 0.99 / 0.50 |
+| [test2_milstein_levy_area](test2_milstein_levy_area) | **Test 2**: Milstein non commutativo, area di Lévy via Fourier | 9 | 0.49 / $P=c/h$: 0.985 |
 
 Gli esercizi solo teorici (tutta la Series 1, per esempio Series 9 Ex. 2, Series 12 Ex. 1–2) non sono qui: sono nelle soluzioni PDF del corso. Series 3 Ex. 2 e Series 6 Ex. 2–3 sono teorici, ma qui c'è una verifica numerica dei risultati. Series 4 Ex. 7 coincide con Series 10 Ex. 4.
